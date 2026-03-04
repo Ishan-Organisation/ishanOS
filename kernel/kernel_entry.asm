@@ -1,7 +1,7 @@
 [bits 32]
-[extern _kernel_main] 
-                     
+global _start
+extern _kernel_main
 
 _start:
-    call _kernel_main 
-    jmp $             
+    call _kernel_main
+    jmp $
