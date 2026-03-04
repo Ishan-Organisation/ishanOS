@@ -1,23 +1,53 @@
 #include "idt.h"
+#include "io.h"
 
-extern void isr0();  // From isr.asm
+
+extern void keyboard_callback(); 
+
+struct idt_entry {
+    unsigned short base_low;
+    unsigned short sel;
+    unsigned char always0;
+    unsigned char flags;
+    unsigned short base_high;
+} __attribute__((packed));
+
+struct idt_ptr {
+    unsigned short limit;
+    unsigned int base;
+} __attribute__((packed));
+
+
+extern void isr0();
+extern void isr1();
+extern void irq0();
+extern void irq1();
+extern void idt_load(struct idt_ptr* ptr); 
 
 struct idt_entry idt[256];
 struct idt_ptr idtp;
 
-static void idt_set_gate(int n, uint32_t handler) {
-    idt[n].offset_low = handler & 0xFFFF;
-    idt[n].selector = 0x08;
-    idt[n].zero = 0;
-    idt[n].type_attr = 0x8E;
-    idt[n].offset_high = (handler >> 16) & 0xFFFF;
+void idt_set_gate(int num, unsigned long base, unsigned short sel, unsigned char flags)
+{
+    idt[num].base_low = base & 0xFFFF;
+    idt[num].base_high = (base >> 16) & 0xFFFF;
+    idt[num].sel = sel;
+    idt[num].always0 = 0;
+    idt[num].flags = flags;
 }
 
-void idt_install() {
-    idtp.limit = sizeof(idt) - 1;
-    idtp.base = (uint32_t)&idt;
+void isr_handler()
+{
+    
+}
 
-    idt_set_gate(0, (uint32_t)isr0);
 
-    asm volatile("lidt %0" : : "m"(idtp));
+void idt_init()
+{
+    idtp.limit = sizeof(struct idt_entry) * 256 - 1;
+    idtp.base = (unsigned int)&idt;
+	idt_set_gate(32, (unsigned int)irq0, 0x08, 0x8E);
+    idt_set_gate(33, (unsigned int)irq1, 0x08, 0x8E);
+
+   __asm__ volatile ("lidt (%0)" : : "r" (&idtp));
 }
