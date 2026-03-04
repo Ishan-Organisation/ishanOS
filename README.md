@@ -22,6 +22,8 @@ Current Focus: Ishan OS
 The goal of this repository is to document the journey of building a functional OS.
 # A glance to my OS development progress: (date: 27th Jan, 2026) (IshanOS welcome page -- Booting From QEMU)
 <img width="1600" height="900" alt="2026-01-27" src="https://github.com/user-attachments/assets/87da4b6e-47f2-48cb-95ed-98974d5ae489" />
+# Current status ..date: 4th March,2026
+<img width="1600" height="860" alt="2026-03-04" src="https://github.com/user-attachments/assets/72243a0d-96d4-4caf-a41b-ea58a4adce55" />
 
 # 🤝 Connect with Me
 <p align="left"> <a href="https://github.com/ishansamanta"><img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" /></a> <a href="https://ishanvault2025-007.web.app/"><img src="https://img.shields.io/badge/Ishan_Vault-0078D4?style=for-the-badge&logo=microsoft-academic&logoColor=white" /></a> </p>
