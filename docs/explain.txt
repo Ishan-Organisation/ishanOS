@@ -1,4 +1,4 @@
-To Have an idea regarding Assembly visit: https://www.tutorialspoint.com/assembly_programming/index.htm
+To Have an idea regarding Assembly visit: https://www.tutorialspoint.com/assembly_programming/index.html
 This Text file will act as a guide and will teach you the fundamentals behind this project. This text file will be updated soon...
 ---------------------------------CPU AND INTERRUPTS----------------------------------
 
